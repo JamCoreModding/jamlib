@@ -132,8 +132,8 @@ public class ConfigScreen<T> extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
         graphics.centeredText(Minecraft.getInstance().font, this.title, this.width / 2, 12, 0xFFFFFFFF);
     }
 

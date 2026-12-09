@@ -20,7 +20,7 @@ public abstract class ConnectionMixin {
 	}
 
 	@Inject(
-			method = "handleDisconnection",
+			method = "handleDisconnection(Z)V",
 			at = @At(
 					value = "INVOKE",
 					target = "Lnet/minecraft/network/PacketListener;onDisconnect(Lnet/minecraft/network/DisconnectionDetails;)V"

@@ -15,6 +15,6 @@ public class ClientContainerRenderEvents {
 
 	@FunctionalInterface
 	public interface Render {
-		void render(AbstractContainerScreen<?> screen, GuiGraphicsExtractor graphics, int mouseX, int mouseY, double delta);
+		void render(AbstractContainerScreen<?> screen, GuiGraphicsExtractor graphics);
 	}
 }

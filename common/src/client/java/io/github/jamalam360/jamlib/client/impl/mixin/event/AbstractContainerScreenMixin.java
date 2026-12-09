@@ -14,11 +14,11 @@ public abstract class AbstractContainerScreenMixin {
 			method = "extractRenderState",
 			at = @At(
 					value = "INVOKE",
-					target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;extractContents(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V",
+					target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;extractContents(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
 					shift = At.Shift.AFTER
 			)
 	)
-	private void jamlib$injectRenderEvents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
-		ClientContainerRenderEvents.RENDER_FOREGROUND.invoke((l) -> l.render((AbstractContainerScreen<?>) (Object) this, graphics, mouseX, mouseY, a));
+	private void jamlib$injectRenderEvents(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+		ClientContainerRenderEvents.RENDER_FOREGROUND.invoke((l) -> l.render((AbstractContainerScreen<?>) (Object) this, graphics));
 	}
 }

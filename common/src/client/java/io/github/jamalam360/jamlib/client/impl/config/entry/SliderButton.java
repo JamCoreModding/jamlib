@@ -14,7 +14,7 @@ public class SliderButton extends AbstractSliderButton {
 	private final Function<Double, Component> toString;
 
 	protected SliderButton(int x, int y, int width, int height, Component message, double min, double max, double value, Consumer<Double> onChange, Function<Double, Component> toString) {
-		super(x, y, width, height, message, ((Mth.clamp((float) value, min, max) - min) / (max - min)));
+		super(x, y, width, height, message, ((Math.clamp((float) value, min, max) - min) / (max - min)));
 		this.min = min;
 		this.max = max;
 		this.onChange = onChange;
@@ -22,17 +22,17 @@ public class SliderButton extends AbstractSliderButton {
 	}
 
 	public void updateValue(double value) {
-		this.value = ((Mth.clamp((float) value, this.min, this.max) - this.min) / (this.max - this.min));
+		this.value = ((Math.clamp((float) value, this.min, this.max) - this.min) / (this.max - this.min));
 		this.updateMessage();
 	}
 
 	@Override
 	protected void updateMessage() {
-		this.setMessage(this.toString.apply(Mth.lerp(Mth.clamp(this.value, 0.0F, 1.0F), this.min, this.max)));
+		this.setMessage(this.toString.apply(Mth.lerp(Math.clamp(this.value, 0.0F, 1.0F), this.min, this.max)));
 	}
 
 	@Override
 	protected void applyValue() {
-		this.onChange.accept(Mth.lerp(Mth.clamp(this.value, 0.0F, 1.0F), this.min, this.max));
+		this.onChange.accept(Mth.lerp(Math.clamp(this.value, 0.0F, 1.0F), this.min, this.max));
 	}
 }

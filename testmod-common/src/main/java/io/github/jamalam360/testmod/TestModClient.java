@@ -88,8 +88,8 @@ public class TestModClient {
 		}
 
 		if (Flags.DEBUG_CONTAINER_RENDER_EVENTS) {
-			ClientContainerRenderEvents.RENDER_FOREGROUND.listen(((screen, graphics, mouseX, mouseY, delta) -> {
-				graphics.centeredText(Minecraft.getInstance().font, "Test mod container render event", mouseX, mouseY, 0xFFFFFFFF);
+			ClientContainerRenderEvents.RENDER_FOREGROUND.listen(((screen, graphics) -> {
+				graphics.centeredText(Minecraft.getInstance().font, "Test mod container render event", graphics.mouseX(), graphics.mouseY(), 0xFFFFFFFF);
 			}));
 		}
 	}

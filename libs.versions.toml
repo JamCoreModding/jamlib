@@ -1,13 +1,13 @@
 [versions]
 # https://projects.neoforged.net/neoforged/neoforge
-neoforge = "26.3.0.6-beta"
+neoforge = "26.4.0.0-beta"
 
 # https://fabricmc.net/develop
-fabric-loader = "0.19.5"
-fabric-api = "0.160.7+26.3"
+fabric-loader = "0.20.1"
+fabric-api = "0.169.0+26.4"
 
 # https://modrinth.com/mod/modmenu/versions
-modmenu = "21.0.0-beta.1"
+modmenu = "22.0.0-beta.1"
 
 # https://github.com/falkreon/Jankson/releases/latest
 jankson = "1.2.3"

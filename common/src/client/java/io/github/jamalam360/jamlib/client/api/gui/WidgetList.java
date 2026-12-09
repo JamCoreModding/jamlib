@@ -50,12 +50,12 @@ public class WidgetList extends ContainerObjectSelectionList<WidgetList.Entry> {
 		}
 
 		@Override
-		public void extractContent(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean hovered, float partialTick) {
+		public void extractContent(GuiGraphicsExtractor guiGraphics, boolean hovered) {
 			for (int i = 0; i < this.children.size(); i++) {
 				AbstractWidget widget = this.children.get(i);
 				int relativeY = this.childYs.get(i);
 				widget.setY(PADDING + this.getY() + relativeY);
-				widget.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+				widget.extractRenderState(guiGraphics);
 			}
 		}
 

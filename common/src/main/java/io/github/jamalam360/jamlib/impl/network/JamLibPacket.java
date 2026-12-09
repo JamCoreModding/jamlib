@@ -21,7 +21,7 @@ public record JamLibPacket(PacketIdentifier packetIdentifier,
 			(buf) -> {
 				Identifier payloadType = buf.readIdentifier();
 				int len = buf.readInt();
-				RegistryFriendlyByteBuf payload = new RegistryFriendlyByteBuf(buf.readBytes(len), buf.registryAccess());
+				RegistryFriendlyByteBuf payload = new RegistryFriendlyByteBuf(buf.readBytes(len), buf.registries(), buf.ids());
 				return new JamLibPacket(new PacketIdentifier(payloadType), payload);
 			}
 	);

@@ -83,7 +83,7 @@ public abstract class ConfigEntry<T, V> {
 		this.validationIcon.setX(width - 212);
 		this.validationIcon.setY(0);
 		this.validationIcon.setTooltip(Tooltip.create(Component.translatable("config.jamlib.requires_restart_tooltip")));
-		this.validationIcon.visible = false;
+		this.validationIcon.setVisible(false);
 		widgets.add(this.validationIcon);
 
 		widgets.addAll(this.createElementWidgets(width - 188, 150));
@@ -117,9 +117,9 @@ public abstract class ConfigEntry<T, V> {
 	protected void updateValidationIcon() {
 		if (this.validationIcon != null) {
 			if (this.isValid()) {
-				this.validationIcon.visible = false;
+				this.validationIcon.setVisible(false);
 			} else {
-				this.validationIcon.visible = true;
+				this.validationIcon.setVisible(true);
 				((MutableSpriteImageWidget$Sprite) this.validationIcon).setSprite(this.errors.getFirst().type().getTexture());
 				this.validationIcon.setTooltip(Tooltip.create(this.errors.getFirst().message()));
 			}

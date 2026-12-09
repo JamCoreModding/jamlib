@@ -28,10 +28,10 @@ public class SelectionListEntry extends ContainerObjectSelectionList.Entry<Selec
     }
 
 	@Override
-	public void extractContent(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean hovered, float delta) {
+	public void extractContent(GuiGraphicsExtractor guiGraphics, boolean hovered) {
 		for (AbstractWidget widget : this.widgets) {
 			widget.setY(this.getY());
-			widget.extractRenderState(guiGraphics, mouseX, mouseY, delta);
+			widget.extractRenderState(guiGraphics);
 		}
 
 		this.renderTitle(guiGraphics, this.getY(), 12, this.getX() + this.getWidth() / 2 - 10);
